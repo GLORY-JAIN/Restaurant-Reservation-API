@@ -18,6 +18,9 @@ A REST API built using Node.js and Express.js for managing restaurant reservatio
 | POST | /api/reservations | Create a reservation |
 | GET | /api/reservations/:reservationId | Get reservation details |
 | PATCH | /api/reservations/:reservationId/cancel | Cancel a reservation |
+| POST | /api/reservations/:reservationId/attachments | Upload dietary/seating attachment |
+| GET | /api/reservations/:reservationId/attachments/:attachmentId | Download reservation attachment |
+| POST | /api/search/semantic | Semantic search across reservation rules & policies |
 
 ## Reservation Rules
 - Party size must be between 1 and 10.
@@ -52,7 +55,13 @@ Server URL:
 http://localhost:3000
 
 ## Testing
-The four endpoints can be tested using Postman or cURL. Screenshots of successful requests and error responses are included in the screenshots folder.
+Run the automated unit and API integration test suite:
+
+```sh
+npm test
+```
+
+See [TESTING_STRATEGY.md](./TESTING_STRATEGY.md) for test setup, assertions, prevented bugs, request flow diagram, and verification output. See [FILE_UPLOAD_STORAGE.md](./FILE_UPLOAD_STORAGE.md) for the Day-14 safe attachment upload/storage design (`POST /api/reservations/:reservationId/attachments` and `GET /api/reservations/:reservationId/attachments/:attachmentId`). See [SEMANTIC_SEARCH.md](./SEMANTIC_SEARCH.md) for the Day-18 embeddings & semantic search design (`POST /api/search/semantic`), evaluation queries, architecture diagram, and verification output. The endpoints can also be exercised manually using Postman or cURL.
 
 ## Storage
 This project uses temporary in-memory storage. Reservation records reset whenever the server restarts.
